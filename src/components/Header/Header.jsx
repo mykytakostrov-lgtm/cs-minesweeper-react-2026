@@ -1,12 +1,6 @@
 import React from 'react';
+import Timer from '../Timer/Timer';
 import styles from './Header.module.css';
-
-function formatDigits(value) {
-  const clamped = Math.max(-99, Math.min(999, value));
-  return clamped < 0
-    ? `-${String(Math.abs(clamped)).padStart(2, '0')}`
-    : String(clamped).padStart(3, '0');
-}
 
 export default function Header({ minesCount, timer, gameStatus, onRestart }) {
   const statusEmoji =
@@ -14,10 +8,7 @@ export default function Header({ minesCount, timer, gameStatus, onRestart }) {
 
   return (
     <header className={styles.headerPanel} aria-label="Панель керування грою">
-      <div className={styles.digitalCounter} title="Залишок прапорців">
-        <span className={styles.counterLabel}>МІНИ</span>
-        <span className={styles.counterValue}>{formatDigits(minesCount)}</span>
-      </div>
+      <Timer label="МІНИ" value={minesCount} title="Залишок прапорців" />
 
       <button
         type="button"
@@ -30,10 +21,7 @@ export default function Header({ minesCount, timer, gameStatus, onRestart }) {
         </span>
       </button>
 
-      <div className={styles.digitalCounter} title="Час гри у секундах">
-        <span className={styles.counterLabel}>ЧАС</span>
-        <span className={styles.counterValue}>{formatDigits(timer)}</span>
-      </div>
+      <Timer label="ЧАС" value={timer} title="Час гри у секундах" />
     </header>
   );
 }
